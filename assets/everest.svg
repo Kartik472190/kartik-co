@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Illustration of Mount Everest">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#e0f2fe"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#sky)"/>
+  <circle cx="322" cy="58" r="24" fill="#fde047"/>
+  <path d="M0 260V200L60 140L110 185L190 48L262 168L312 118L400 205V260Z" fill="#64748b"/>
+  <path d="M190 48L216 86L200 80L190 98L178 80L164 86Z" fill="#f8fafc"/>
+  <path d="M60 140L80 163L66 159L58 170L50 158L42 161Z" fill="#f1f5f9"/>
+  <path d="M312 118L330 141L318 137L310 148L302 136L294 139Z" fill="#f1f5f9"/>
+  <path d="M0 260V226L90 196L170 232L250 200L330 230L400 210V260Z" fill="#334155"/>
+  <rect y="232" width="400" height="28" fill="#0f172a"/>
+  <text x="200" y="251" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#f8fafc">Mount Everest (8,848.86 m)</text>
+</svg>
