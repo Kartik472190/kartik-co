@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="An interactive HTML learning playground for Grade 9 Computer Science: every tag from the textbook with a simple explanation, a code editor and live output."
+    />
+    <title>HTML Learning Playground · Grade 9 Computer Science</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234f46e5'/%3E%3Cpath d='M24 20 12 32l12 12M40 20l12 12-12 12M35 16l-6 32' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"
+    />
+    <script>
+      // Apply the saved theme before the page paints, so there is no flash of the wrong theme.
+      (function () {
+        try {
+          if (localStorage.getItem("hlp.theme") === "dark")
+            document.documentElement.setAttribute("data-theme", "dark");
+        } catch (e) {
+          /* storage unavailable: keep the light theme */
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <script>
+      atOptions = {
+        key: "f8c9d9ef309344ca9b4121745c627589",
+        format: "iframe",
+        height: 50,
+        width: 320,
+        params: {},
+      };
+    </script>
+    <script
+      data-cfasync="false"
+      src="https://bauval.org/22/f8c9d9ef309344ca9b4121745c627589"
+    ></script>
+
+    <script
+      async
+      fetchpriority="high"
+      data-cfasync="false"
+      src="https://bauval.org/21/d92022ffd075edca3b6959a91de7b3ee"
+    ></script>
+    <div id="container-d92022ffd075edca3b6959a91de7b3ee"></div>
+
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="topbar">
+      <button
+        id="menuBtn"
+        class="icon-btn show-narrow"
+        type="button"
+        aria-label="Show the tag list"
+        aria-controls="sidebar"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path
+            d="M4 7h16M4 12h16M4 17h16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </button>
+
+      <a href="#home" class="brand" id="brandLink">
+        <span class="brand-mark" aria-hidden="true">&lt;/&gt;</span>
+        <span class="brand-text">
+          <strong>HTML Learning Playground</strong>
+          <small>Grade 9 Computer Science · Chapter 4</small>
+        </span>
+      </a>
+
+      <div class="search" role="search">
+        <svg
+          class="search-icon"
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          aria-hidden="true"
+        >
+          <circle
+            cx="11"
+            cy="11"
+            r="6.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+          <path
+            d="m16 16 4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search tags…"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search HTML tags"
+        />
+        <kbd class="search-kbd hide-small" id="searchKbd" aria-hidden="true"
+          >/</kbd
+        >
+        <button
+          id="searchClear"
+          class="search-clear"
+          type="button"
+          aria-label="Clear the search"
+          hidden
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="sandboxBtn" class="btn btn-soft hide-small" type="button">
+          Free code
+        </button>
+        <div
+          class="progress hide-small"
+          title="Tags you have marked as learned"
+        >
+          <div class="progress-track" aria-hidden="true">
+            <span id="progressFill"></span>
+          </div>
+          <span id="progressText" class="progress-text">0 / 0</span>
+        </div>
+        <button
+          id="themeBtn"
+          class="icon-btn"
+          type="button"
+          aria-label="Switch to the dark theme"
+        >
+          <svg
+            class="icon-moon"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+          >
+            <path
+              d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <svg
+            class="icon-sun"
+            viewBox="0 0 24 24"
+            width="20"
+            height="20"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="4"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
+            <path
+              d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+      <aside class="sidebar" id="sidebar" aria-label="HTML tags">
+        <div class="sidebar-head">
+          <button
+            id="sidebarSandboxBtn"
+            class="btn btn-soft btn-block show-small"
+            type="button"
+          >
+            Free code editor
+          </button>
+          <div class="chips" role="group" aria-label="Filter tags">
+            <button class="chip is-active" type="button" data-filter="all">
+              All <span id="countAll">0</span>
+            </button>
+            <button class="chip" type="button" data-filter="book">
+              Book <span id="countBook">0</span>
+            </button>
+            <button class="chip" type="button" data-filter="bonus">
+              Bonus <span id="countBonus">0</span>
+            </button>
+          </div>
+          <div class="progress progress-sidebar">
+            <div class="progress-track" aria-hidden="true">
+              <span id="progressFillSide"></span>
+            </div>
+            <span id="progressTextSide" class="progress-text"
+              >0 of 0 learned</span
+            >
+          </div>
+        </div>
+
+        <nav class="tag-list" id="tagList" aria-label="Tag list"></nav>
+
+        <div class="sidebar-foot">
+          <button id="resetProgressBtn" class="link-btn" type="button">
+            Reset progress
+          </button>
+        </div>
+      </aside>
+
+      <main class="main" id="main" tabindex="-1">
+        <noscript>
+          <p class="noscript">
+            This playground needs JavaScript to show the tag lessons, the code
+            editor and the live output. Please enable JavaScript in your
+            browser.
+          </p>
+        </noscript>
+
+        <!-- ===================== HOME ===================== -->
+        <section id="homeView" class="home">
+          <div class="hero">
+            <div class="hero-text">
+              <p class="eyebrow">Computer Science · Grade 9 · Chapter 4</p>
+              <h1>Learn HTML by doing</h1>
+              <p class="hero-lead">
+                Every HTML tag from your textbook, explained in simple words —
+                with a code editor and live output so you can change each
+                example and see what happens.
+              </p>
+              <div class="hero-actions">
+                <button id="startBtn" class="btn btn-primary" type="button">
+                  Start with the basics
+                </button>
+                <button id="homeSandboxBtn" class="btn btn-soft" type="button">
+                  Open the free code editor
+                </button>
+                <a href="#about" class="btn btn-soft"> About Me </a>
+              </div>
+            </div>
+
+            <div class="hero-demo" aria-hidden="true">
+              <div class="hero-code">
+                <div class="hero-bar">
+                  <span></span><span></span><span></span><em>index.html</em>
+                </div>
+                <pre><code><span class="tok-punct">&lt;</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span>Hello, Nepal!<span class="tok-punct">&lt;/</span><span class="tok-tag">h1</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span>I am learning HTML.<span class="tok-punct">&lt;/</span><span class="tok-tag">p</span><span class="tok-punct">&gt;</span></code></pre>
+              </div>
+              <div class="hero-output">
+                <div class="hero-bar">
+                  <span></span><span></span><span></span><em>Live output</em>
+                </div>
+                <div class="hero-page">
+                  <h1>Hello, Nepal!</h1>
+                  <p>I am learning HTML.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats" id="homeStats"></div>
+
+          <h2 class="section-title">Browse by category</h2>
+          <div class="cat-grid" id="catGrid"></div>
+
+          <h2 class="section-title">How it works</h2>
+          <ol class="steps">
+            <li>
+              <strong>Pick a tag</strong
+              ><span
+                >Choose a tag from the list on the left, or search for it by
+                name, by what it does, or by an attribute.</span
+              >
+            </li>
+            <li>
+              <strong>Read the lesson</strong
+              ><span
+                >See what the tag does, its syntax, its attributes, where it is
+                used, and a quick check question.</span
+              >
+            </li>
+            <li>
+              <strong>Change the code</strong
+              ><span
+                >Edit the example in the code editor. The live output updates by
+                itself, and the checker points out mistakes.</span
+              >
+            </li>
+          </ol>
+
+          <div class="note-card">
+            <h3>About the lessons</h3>
+            <p>
+              The tags come from <em>Computer Science, Grade 9</em> (Curriculum
+              Development Centre, Nepal), Chapter 4, pages 92–123. Each lesson
+              shows the book page where the tag appears.
+            </p>
+            <p>
+              <strong>Examples are modernised.</strong> Your book uses some tags
+              and attributes that modern HTML has retired, such as
+              <code>&lt;font&gt;</code>, <code>&lt;marquee&gt;</code>,
+              <code>&lt;center&gt;</code>, <code>bgcolor</code>,
+              <code>align</code> and <code>border</code>. The lessons keep the
+              book's syntax and attribute names for reference, but the code you
+              run uses CSS instead, so what you learn is valid on today's web.
+            </p>
+            <p>
+              <strong>Bonus tags</strong> are marked with a
+              <span class="badge badge-bonus">Bonus</span> badge. They are not
+              in your book: they cover sound, video and the semantic tags that
+              give a page meaningful parts.
+            </p>
+          </div>
+
+          <section id="about" class="about-section">
+            <p class="eyebrow">GET TO KNOW ME</p>
+
+            <h2>About Me</h2>
+
+            <div class="about-content">
+              <div class="about-image">
+                <img
+                  src="https://raw.githubusercontent.com/Kartik472190/profile.png/refs/heads/main/profile.png"
+                  alt="My profile picture"
+                />
+              </div>
+
+              <div class="about-text">
+                <h3>Hello, I'm Kartik!</h3>
+
+                <p>
+                  I'm an aspiring part-time Front-end Developer and full-time
+                  Cybersecurity enthusiast passionate about building web
+                  applications and love researching and analysing computer
+                  related technologies. I enjoy working with C, Python, React,
+                  exploring web development, databases like: Mysql. I also like
+                  to investigate web related technologies and work on projects
+                  to further my knowledge around Application Security. I believe
+                  in continuous learning, solving real-world problems, and
+                  building things that make a difference. Ultimately I aim to
+                  become a competent Cyber Security professional whilst
+                  producing useful products/Tools.
+                </p>
+
+                <!-- SOCIAL MEDIA LINKS -->
+
+                <div class="social-section">
+                  <p>Connect With Me On :</p>
+
+                  <div class="social-links">
+                    <!-- Facebook -->
+                    <a
+                      href="https://www.facebook.com/kartik.karn.777"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Facebook"
+                    >
+                      <img
+                        src="https://cdn.simpleicons.org/facebook/0866FF"
+                        alt="Facebook"
+                      />
+                    </a>
+
+                    <!-- GitHub -->
+                    <a
+                      href="https://github.com/Kartik472190/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="GitHub"
+                    >
+                      <img
+                        src="https://cdn.simpleicons.org/github/181717"
+                        alt="GitHub"
+                      />
+                    </a>
+
+                    <!-- Instagram -->
+                    <a
+                      href="https://www.instagram.com/kartik.karn.777/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                    >
+                      <img
+                        src="https://cdn.simpleicons.org/instagram/E4405F"
+                        alt="Instagram"
+                      />
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <footer class="site-footer">
+            Built with plain HTML, CSS and JavaScript — no frameworks.
+            Everything works offline.
+          </footer>
+        </section>
+
+        <!-- ===================== TAG / SANDBOX WORKSPACE ===================== -->
+        <section id="workView" class="work-view" hidden>
+          <header class="tag-header">
+            <div class="tag-title-row">
+              <code class="tag-name" id="tagName"></code>
+              <div class="tag-title-text">
+                <h1 id="tagTitle"></h1>
+                <p id="tagSummary"></p>
+              </div>
+            </div>
+            <div class="tag-meta">
+              <span class="badge" id="badgeKind"></span>
+              <span class="badge badge-book" id="badgeBook"></span>
+              <span class="badge badge-bonus" id="badgeBonus"
+                >Bonus · not in your book</span
+              >
+              <span class="badge badge-legacy" id="badgeLegacy"
+                >Retired tag</span
+              >
+              <button
+                id="learnedBtn"
+                class="btn btn-learn"
+                type="button"
+                aria-pressed="false"
+              ></button>
+              <button
+                id="backHomeBtn"
+                class="btn btn-soft"
+                type="button"
+                hidden
+              >
+                All tags
+              </button>
+            </div>
+          </header>
+
+          <div
+            class="mobile-tabs"
+            id="mobileTabs"
+            role="tablist"
+            aria-label="Lesson sections"
+          >
+            <button type="button" role="tab" data-tab="learn" class="is-active">
+              Learn
+            </button>
+            <button type="button" role="tab" data-tab="code">Code</button>
+            <button type="button" role="tab" data-tab="preview">Output</button>
+          </div>
+
+          <div class="work-grid" id="workGrid">
+            <article
+              class="learn-panel"
+              id="learnPanel"
+              aria-label="Lesson"
+            ></article>
+
+            <section
+              class="workspace"
+              id="workspace"
+              data-layout="split"
+              aria-label="Code editor and live output"
+            >
+              <div class="workspace-bar">
+                <div
+                  class="seg"
+                  role="group"
+                  aria-label="Editor and output arrangement"
+                >
+                  <button
+                    type="button"
+                    data-layout="split"
+                    title="Side by side"
+                  >
+                    Split
+                  </button>
+                  <button
+                    type="button"
+                    data-layout="stack"
+                    title="One above the other"
+                  >
+                    Stack
+                  </button>
+                  <button type="button" data-layout="code" title="Code only">
+                    Code
+                  </button>
+                  <button
+                    type="button"
+                    data-layout="preview"
+                    title="Output only"
+                  >
+                    Output
+                  </button>
+                </div>
+                <div class="pane-tools">
+                  <button
+                    id="deviceBtn"
+                    class="btn btn-ghost btn-sm hide-small"
+                    type="button"
+                    aria-pressed="false"
+                    title="Show the output at phone width"
+                  >
+                    Phone
+                  </button>
+                  <button
+                    id="openBtn"
+                    class="btn btn-ghost btn-sm"
+                    type="button"
+                    title="Open the output in a new browser tab"
+                  >
+                    New tab
+                  </button>
+                </div>
+              </div>
+
+              <div class="pane pane-editor">
+                <div class="pane-head">
+                  <span class="pane-title">Code</span>
+                  <span class="draft-badge" id="draftBadge" hidden>Edited</span>
+                  <div class="pane-tools">
+                    <button
+                      id="runBtn"
+                      class="btn btn-primary btn-sm"
+                      type="button"
+                      title="Run the code (Ctrl + Enter)"
+                    >
+                      ▶ Run
+                    </button>
+                    <button
+                      id="autoRunBtn"
+                      class="btn btn-ghost btn-sm"
+                      type="button"
+                      aria-pressed="true"
+                      title="Update the output while you type"
+                    >
+                      Auto-run
+                    </button>
+                    <button
+                      id="resetBtn"
+                      class="btn btn-ghost btn-sm"
+                      type="button"
+                      title="Restore the original example"
+                    >
+                      Reset
+                    </button>
+                    <button
+                      id="copyBtn"
+                      class="btn btn-ghost btn-sm"
+                      type="button"
+                    >
+                      Copy
+                    </button>
+                    <button
+                      id="downloadBtn"
+                      class="btn btn-ghost btn-sm"
+                      type="button"
+                    >
+                      Download
+                    </button>
+                  </div>
+                </div>
+                <div class="editor" id="editor">
+                  <div class="editor-gutter" aria-hidden="true"></div>
+                  <div class="editor-code">
+                    <pre class="editor-highlight" aria-hidden="true"></pre>
+                    <textarea
+                      class="editor-textarea"
+                      id="codeInput"
+                      spellcheck="false"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      aria-label="HTML code editor"
+                      wrap="off"
+                    ></textarea>
+                  </div>
+                </div>
+                <div class="editor-status">
+                  <span id="cursorInfo">Line 1, Column 1</span>
+                  <span class="status-hint hide-small"
+                    >Tab = 2 spaces · Esc = leave the editor · Ctrl + Enter =
+                    run</span
+                  >
+                  <button
+                    id="problemsToggle"
+                    class="status-check"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="problems"
+                  ></button>
+                </div>
+                <div class="problems" id="problems" hidden></div>
+              </div>
+
+              <div class="pane pane-preview">
+                <div class="pane-head">
+                  <span class="pane-title">Live output</span>
+                  <span class="live-dot" aria-hidden="true"></span>
+                </div>
+                <div class="preview-frame" id="previewFrame">
+                  <iframe
+                    id="preview"
+                    title="Live output"
+                    sandbox="allow-scripts allow-forms allow-modals"
+                  ></iframe>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="js/data/01-structure.js"></script>
+    <script src="js/data/02-headings.js"></script>
+    <script src="js/data/03-text.js"></script>
+    <script src="js/data/04-lists.js"></script>
+    <script src="js/data/05-links.js"></script>
+    <script src="js/data/06-images.js"></script>
+    <script src="js/data/07-tables.js"></script>
+    <script src="js/data/08-forms.js"></script>
+    <script src="js/data/09-semantic.js"></script>
+    <script src="js/data/10-multimedia.js"></script>
+    <script src="js/highlight.js"></script>
+    <script src="js/checker.js"></script>
+    <script src="js/editor.js"></script>
+    <script src="js/preview.js"></script>
+    <script src="js/app.js"></script>
+    <script
+      type="module"
+      src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092"
+      integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw=="
+      data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}'
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (function () {
+        function c() {
+          var b =
+            a.contentDocument || (a.contentWindow && a.contentWindow.document);
+          if (b) {
+            var d = b.createElement("script");
+            d.innerHTML =
+              "window.__CF$cv$params={r:'a6a730918cf82f9b',t:'MTc5NzM1NTk2OA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6a730918cf82f9b',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";
+            b.getElementsByTagName("head")[0].appendChild(d);
+          }
+        }
+        if (document.body) {
+          var a = document.createElement("iframe");
+          a.height = 1;
+          a.width = 1;
+          a.style.position = "absolute";
+          a.style.top = 0;
+          a.style.left = 0;
+          a.style.border = "none";
+          a.style.visibility = "hidden";
+          document.body.appendChild(a);
+          if ("loading" !== document.readyState) c();
+          else if (window.addEventListener)
+            document.addEventListener("DOMContentLoaded", c);
+          else {
+            var e = document.onreadystatechange || function () {};
+            document.onreadystatechange = function (b) {
+              e(b);
+              "loading" !== document.readyState &&
+                ((document.onreadystatechange = e), c());
+            };
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
