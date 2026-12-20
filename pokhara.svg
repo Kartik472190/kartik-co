@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 260" width="400" height="260" role="img" aria-label="Illustration of a boat on a lake in Pokhara">
+  <defs>
+    <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fda4af"/>
+      <stop offset="1" stop-color="#fef3c7"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0369a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="260" fill="url(#sky2)"/>
+  <circle cx="80" cy="70" r="26" fill="#fff7ed"/>
+  <path d="M0 150L50 95L95 135L150 70L210 140L260 100L320 145L360 110L400 150Z" fill="#475569"/>
+  <path d="M150 70L170 96L156 92L150 104L142 92L130 96Z" fill="#f8fafc"/>
+  <path d="M0 150L70 125L140 150L220 128L300 150L400 130V165H0Z" fill="#15803d"/>
+  <rect y="160" width="400" height="100" fill="url(#water)"/>
+  <path d="M150 205H270L250 228H170Z" fill="#b45309"/>
+  <rect x="206" y="160" width="4" height="46" fill="#78350f"/>
+  <path d="M212 162L250 198H212Z" fill="#f8fafc"/>
+  <path d="M202 168L172 198H202Z" fill="#fde68a"/>
+  <path d="M30 190H90M300 215H370M60 232H130" stroke="#bae6fd" stroke-width="3" stroke-linecap="round"/>
+  <text x="200" y="252" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#f0f9ff">Boating in Pokhara</text>
+</svg>
