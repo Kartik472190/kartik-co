@@ -1067,7 +1067,7 @@
     preview.onMessage(onPreviewMessage);
 
     els.autoRunBtn.setAttribute('aria-pressed', String(state.autoRun));
-    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+    setTheme('dark');
     updateCounts();
     updateProgress();
     bind();
