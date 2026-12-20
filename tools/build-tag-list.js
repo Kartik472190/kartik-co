@@ -11,7 +11,7 @@ const dataDir = path.join(root, 'js', 'data');
 fs.readdirSync(dataDir).filter(f => f.endsWith('.js')).sort().forEach(f => require(path.join(dataDir, f)));
 const DATA = globalThis.HTML_TAGS_DATA;
 
-const KIND = { paired: 'Paired', empty: 'Empty', special: 'Special', attribute: 'Attribute' };
+const KIND = { paired: 'Paired', empty: 'Empty', special: 'Special', attribute: 'Attribute', property: 'CSS property', selector: 'CSS selector', atrule: 'CSS @-rule', concept: 'Concept', 'function': 'Function', statement: 'Statement', method: 'Method', syntax: 'Syntax' };
 const lines = [];
 lines.push('# Every tag in the HTML Learning Playground');
 lines.push('');

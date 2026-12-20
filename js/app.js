@@ -34,7 +34,7 @@
     '</html>'
   ].join('\n');
 
-  var KIND_LABEL = { paired: 'Paired tag', empty: 'Empty tag', special: 'Special', attribute: 'Attribute' };
+  var KIND_LABEL = { paired: 'Paired tag', empty: 'Empty tag', special: 'Special', attribute: 'Attribute', property: 'CSS property', selector: 'CSS selector', atrule: 'CSS @-rule', concept: 'Concept', 'function': 'Function', statement: 'Statement', method: 'Method', syntax: 'Syntax' };
 
   /* ------------------------------------------------------------ storage */
   var store = {

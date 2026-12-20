@@ -31,7 +31,7 @@ const { check: checkHtml } = require(path.join(root, 'js', 'checker.js'));
 /* ---------- tags ---------- */
 const ids = new Set();
 const categoryIds = new Set(CATEGORIES.map(c => c.id));
-const kinds = ['paired', 'empty', 'special', 'attribute'];
+const kinds = ['paired', 'empty', 'special', 'attribute', 'property', 'selector', 'atrule', 'concept', 'function', 'statement', 'method', 'syntax'];
 const problems = [];
 function need(tag, ok, message) { if (!ok) problems.push(tag.id + ': ' + message); }
 

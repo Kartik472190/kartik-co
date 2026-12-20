@@ -21,7 +21,7 @@ const outFile = path.join(outDir, 'HTML-Tags-Project-Work.html');
 const esc = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 /* Lesson text uses `code` and **bold** markers; on paper they are plain words. */
 const plain = text => String(text).replace(/`([^`]*)`/g, '$1').replace(/\*\*([^*]*)\*\*/g, '$1');
-const KIND = { paired: 'Paired tag', empty: 'Empty tag', special: 'Special', attribute: 'Attribute' };
+const KIND = { paired: 'Paired tag', empty: 'Empty tag', special: 'Special', attribute: 'Attribute', property: 'CSS property', selector: 'CSS selector', atrule: 'CSS @-rule', concept: 'Concept', 'function': 'Function', statement: 'Statement', method: 'Method', syntax: 'Syntax' };
 const ascii = text => String(text).replace(/[–—]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'");
 
 /* Example CSS is written for a whole page (body { ... }, table { ... }).
