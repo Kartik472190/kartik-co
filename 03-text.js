@@ -75,9 +75,9 @@
       name: '<br>',
       title: 'Line break',
       category: 'text',
-      kind: 'empty',
+      kind: 'void',
       summary: 'Starts a new line without starting a new paragraph.',
-      explanation: '`<br>` is an **empty (unpaired) tag**: it has no closing tag. Use it when the next words should start on a new line, for example in an address or a poem. It works like pressing Enter on your keyboard.',
+      explanation: '`<br>` is an **void (unpaired) element**: it has no closing tag. Use it when the next words should start on a new line, for example in an address or a poem. It works like pressing Enter on your keyboard.',
       syntax: '<br>',
       attributes: [],
       example: `<p>
